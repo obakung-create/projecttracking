@@ -1,5 +1,5 @@
 import { NavLink } from 'react-router-dom';
-import { logout } from '../auth';
+import { logout } from './LoginGate';
 
 const links = [
   { to: '/dashboard', label: 'Dashboard' },
