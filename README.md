@@ -2,7 +2,7 @@
 
 เว็บติดตามโปรเจกต์ของทีม: Dashboard, Projects, Timeline และ Maintenance
 
-React 19 + Vite + Tailwind CSS 4, ข้อมูลอยู่ใน Cloud Firestore, โฮสต์บน Firebase Hosting (`project-tracker-bf70c`)
+React 19 + Vite + Tailwind CSS 4, ข้อมูลอยู่ใน Cloud Firestore (โปรเจกต์ `project-tracker-bf70c`), โฮสต์บน GitHub Pages
 
 ## เริ่มใช้งาน
 
@@ -19,10 +19,9 @@ npm run build
 
 ## Deploy
 
-```bash
-npx firebase login     # ครั้งแรกครั้งเดียว
-npm run deploy:hosting
-```
+ทุกครั้งที่ push เข้า `main` GitHub Actions จะ build และอัปเดตเว็บให้เอง
+
+https://obakung-create.github.io/projecttracking/
 
 ## โครงสร้างข้อมูล
 

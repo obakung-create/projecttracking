@@ -10,7 +10,7 @@ import TimelinePage from './pages/TimelinePage';
 export default function App() {
   return (
     <LoginGate>
-      <BrowserRouter>
+      <BrowserRouter basename={import.meta.env.BASE_URL}>
         <Routes>
           <Route path="/" element={<Layout />}>
             <Route index element={<Navigate to="/dashboard" replace />} />
