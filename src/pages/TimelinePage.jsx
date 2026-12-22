@@ -44,6 +44,8 @@ export default function TimelinePage() {
     setSelected((selected) =>
       selected.includes(value) ? selected.filter((item) => item !== value) : [...selected, value],
     );
+  const allStatusesSelected =
+    settings.statuses.length > 0 && settings.statuses.every((status) => statusFilter.includes(status.label));
   const visible = useMemo(
     () =>
       projects
@@ -190,7 +192,18 @@ export default function TimelinePage() {
             </div>
           </div>
           <div>
-            <p className="text-sm font-medium text-gray-700 mb-1.5">Status</p>
+            <div className="flex items-center gap-2 mb-1.5">
+              <p className="text-sm font-medium text-gray-700">Status</p>
+              <button
+                type="button"
+                onClick={() =>
+                  setStatusFilter(allStatusesSelected ? [] : settings.statuses.map((status) => status.label))
+                }
+                className="text-xs font-medium text-indigo-600 border border-indigo-200 rounded-md px-2 py-0.5 hover:bg-indigo-50 transition-colors"
+              >
+                {allStatusesSelected ? 'Clear all' : 'Select all'}
+              </button>
+            </div>
             <div className="flex flex-wrap gap-2">
               {settings.statuses.map((status) => (
                 <label key={status.label} className="flex items-center gap-1.5 cursor-pointer">
