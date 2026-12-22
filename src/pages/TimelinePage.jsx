@@ -31,13 +31,14 @@ const PRODUCT_WIDTH = 76;
 const OWNER_WIDTH = 68;
 
 export default function TimelinePage() {
-  const { projects, loading, updateProject } = useProjects();
+  const { projects, loading, addProject, updateProject } = useProjects();
   const { settings, getStatusColor } = useSettings();
   const [view, setView] = useState('month');
   const [ownerFilter, setOwnerFilter] = useState([]);
   const [statusFilter, setStatusFilter] = useState([]);
   const [tooltip, setTooltip] = useState(null);
   const [editing, setEditing] = useState(null);
+  const [showCreate, setShowCreate] = useState(false);
   const scrollRef = useRef(null);
   const pxPerDay = VIEW_MODES[view].pxPerDay;
   const toggle = (setSelected, value) =>
@@ -159,18 +160,26 @@ export default function TimelinePage() {
     <div className="text-center py-16 text-gray-400">กำลังโหลด...</div>
   ) : (
     <div>
-      <div className="flex items-center justify-between mb-5">
+      <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
         <h1 className="text-2xl font-bold text-gray-900">Timeline</h1>
-        <div className="flex items-center bg-gray-100 rounded-lg p-1 gap-1">
-          {Object.entries(VIEW_MODES).map(([key, mode]) => (
-            <button
-              key={key}
-              onClick={() => setView(key)}
-              className={`px-4 py-1.5 rounded-md text-sm font-medium transition-all ${view === key ? 'bg-white text-indigo-700 shadow-sm' : 'text-gray-500 hover:text-gray-800'}`}
-            >
-              {mode.label}
-            </button>
-          ))}
+        <div className="flex flex-wrap items-center gap-3">
+          <div className="flex items-center bg-gray-100 rounded-lg p-1 gap-1">
+            {Object.entries(VIEW_MODES).map(([key, mode]) => (
+              <button
+                key={key}
+                onClick={() => setView(key)}
+                className={`px-4 py-1.5 rounded-md text-sm font-medium transition-all ${view === key ? 'bg-white text-indigo-700 shadow-sm' : 'text-gray-500 hover:text-gray-800'}`}
+              >
+                {mode.label}
+              </button>
+            ))}
+          </div>
+          <button
+            onClick={() => setShowCreate(true)}
+            className="bg-indigo-600 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-indigo-700 transition-colors whitespace-nowrap"
+          >
+            + สร้างโปรเจคใหม่
+          </button>
         </div>
       </div>
       <div className="bg-white rounded-xl border border-gray-200 p-4 mb-5">
@@ -492,7 +501,7 @@ export default function TimelinePage() {
           วันนี้
         </div>
       </div>
-      {tooltip && !editing && (
+      {tooltip && !editing && !showCreate && (
         <div
           className="fixed z-50 bg-white border border-gray-200 rounded-xl shadow-xl p-3 pointer-events-none text-sm"
           style={{
@@ -518,6 +527,20 @@ export default function TimelinePage() {
           </p>
           <p className="text-xs text-indigo-400 mt-1.5">คลิกเพื่อแก้ไข ✏️</p>
         </div>
+      )}
+      {showCreate && (
+        <Modal title="สร้างโปรเจคใหม่" onClose={() => setShowCreate(false)}>
+          <p className="text-xs text-gray-500 mb-4">
+            ใส่ UAT Start Date และ UAT End Date เพื่อให้โปรเจคแสดงใน Timeline
+          </p>
+          <ProjectForm
+            onSubmit={async (values) => {
+              await addProject(values);
+              setShowCreate(false);
+            }}
+            onCancel={() => setShowCreate(false)}
+          />
+        </Modal>
       )}
       {editing && (
         <Modal title={`แก้ไข: ${editing.name}`} onClose={() => setEditing(null)}>
